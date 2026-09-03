@@ -1,0 +1,630 @@
+.order-page {
+	width: 100%;
+	height: auto;
+	background: var(--blue-50);
+	display: flex;
+	padding-bottom: 60px;
+}
+
+.order-page .order-container {
+	margin-top: 50px;
+	margin-bottom: 50px;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 30px;
+}
+
+.order-page .order-left {
+	width: 860px;
+	height: auto;
+}
+
+.order-page .order-right {
+	width: 340px;
+	height: auto;
+	margin-top: 0;
+	margin-left: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.order-page .order-right .order-info-box {
+	width: 100%;
+	height: auto;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	box-shadow: 0 2px 10px -6px rgba(15, 23, 42, .08);
+	border-radius: var(--r-lg);
+	margin-bottom: 20px;
+}
+
+.order-page .order-right .order-info-box .member-box {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.order-page .order-right .order-info-box .liner {
+	width: 100%;
+	border: none;
+	border-top: 1px solid var(--line);
+	margin-top: 24px;
+	margin-bottom: 12px;
+}
+
+.order-page .order-info-box .order-user-img {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.order-page .order-info-box .order-user-img .order-user-avatar {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	filter: none;
+	border: 3px solid var(--blue-100);
+	border-radius: 50%;
+}
+
+.order-page .order-info-box .order-user-icon-box {
+	position: absolute;
+	padding: 5px;
+	width: 26px;
+	height: 26px;
+	top: 72%;
+	right: -2%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--blue-600);
+	border: 2px solid #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 6px 14px -6px rgba(47, 111, 237, .5);
+}
+
+.order-page .order-user-icon-box .order-user-prof-img {
+	filter: brightness(0) invert(1);
+	width: 14px;
+}
+
+.order-page .order-info-box .order-user-name {
+	margin-top: 14px;
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 800;
+	font-size: 19px;
+	line-height: normal;
+	color: var(--ink);
+}
+
+.order-page .order-info-box .order-user-prof {
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	line-height: normal;
+	color: var(--blue-600);
+}
+
+.order-page .order-info-box .order-user-address {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	color: var(--blue-600);
+}
+
+.order-page .order-info-box .spec-address-txt {
+	margin-left: 8px;
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 400;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--muted);
+}
+
+.order-page .order-info-box .card-input {
+	margin-top: 10px;
+	padding: 12px 14px;
+	width: 100%;
+	height: 44px;
+	background: var(--blue-50);
+	border-radius: var(--r-sm);
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 400;
+	font-size: 14px;
+	line-height: normal;
+	border: 1.5px solid var(--line);
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+
+.order-page .order-info-box .card-half-input {
+	margin-top: 10px;
+	padding: 12px 14px;
+	width: 49%;
+	height: 44px;
+	background: var(--blue-50);
+	border-radius: var(--r-sm);
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 400;
+	font-size: 14px;
+	line-height: normal;
+	border: 1.5px solid var(--line);
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+
+.order-page .order-info-box .cards-box {
+	margin-top: 20px;
+	width: 80%;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	opacity: .6;
+}
+
+.order-page .order-left .order-nav-frame {
+	width: 100%;
+	height: auto;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	border-bottom: none;
+	margin-bottom: 24px;
+}
+
+.order-page .order-left .order-nav-frame .MuiBox-root {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	border-bottom: none !important;
+}
+
+.order-page .order-nav-frame .MuiTabs-root {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	padding: 5px;
+	min-height: auto;
+}
+
+.order-page .order-nav-frame .MuiTabs-indicator {
+	display: none;
+}
+
+.order-page .order-nav-frame .MuiTab-root {
+	border-radius: 999px;
+	min-height: 40px;
+	text-transform: none;
+	font-family: "Poppins", sans-serif;
+	font-weight: 700;
+	font-size: 13px;
+	color: var(--muted);
+	padding: 8px 20px;
+}
+
+.order-page .order-nav-frame .Mui-selected {
+	background: var(--blue-600);
+	color: #ffffff !important;
+}
+
+.order-page .order-main-content {
+	width: 100%;
+	height: auto;
+}
+
+.order-page .order-main-content .order-main-box {
+	position: relative;
+	width: 100%;
+	max-height: none;
+	margin-bottom: 20px;
+	padding-bottom: 16px;
+	background: var(--paper);
+	border: 1px solid var(--line);
+	box-shadow: 0 2px 14px -6px rgba(15, 23, 42, .1);
+	border-radius: var(--r-lg);
+	transition: border-color .18s, box-shadow .18s;
+}
+
+.order-page .order-main-content .order-main-box:hover {
+	border-color: var(--blue-400);
+	box-shadow: 0 20px 34px -18px rgba(15, 23, 42, .18);
+}
+
+.order-page .order-main-content .order-main-box .order-box-scroll {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	min-height: auto;
+	max-height: 260px;
+	margin-top: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	overflow-y: auto;
+}
+
+.order-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar {
+	width: 6px;
+}
+
+.order-page .order-main-content .order-main-box .order-box-scroll::-webkit-scrollbar-thumb {
+	background-color: var(--blue-400);
+	border-radius: 5px;
+}
+
+.order-page .order-box-scroll .orders-name-price {
+	position: relative;
+	height: auto;
+	padding: 10px 20px;
+	margin-top: 0;
+	margin-left: 0;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	border-bottom: 1px solid var(--line);
+}
+
+.order-page .order-box-scroll .orders-name-price .order-dish-img {
+	position: relative;
+	width: 56px;
+	height: 56px;
+	border-radius: var(--r-sm);
+	background-size: cover;
+	background-position: center;
+	flex-shrink: 0;
+}
+
+.order-page .order-box-scroll .orders-name-price .title-dish {
+	position: relative;
+	flex: 1;
+	width: auto;
+	height: auto;
+	margin-left: 16px;
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 15px;
+	line-height: normal;
+	color: var(--ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.order-page .order-box-scroll .orders-name-price .price-box {
+	position: relative;
+	max-width: none;
+	height: 100%;
+	margin-left: 20px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.order-page .order-box-scroll .orders-name-price .price-box p {
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 14px;
+	line-height: normal;
+	color: var(--blue-700);
+}
+
+.order-page .order-box-scroll .orders-name-price .price-box img {
+	width: 12px;
+	opacity: .4;
+}
+
+.order-page .order-main-content .order-main-box .total-price-box {
+	position: relative;
+	width: 100%;
+	height: auto;
+	margin: 12px 0 0;
+	padding: 14px 20px 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	box-sizing: border-box;
+	border-radius: 0;
+	border-top: 1px solid var(--line);
+	overflow: visible;
+}
+
+.order-page .order-main-content .total-price-box .cancel-button {
+	border-radius: 999px !important;
+	text-transform: none !important;
+	font-weight: 700 !important;
+	box-shadow: none !important;
+	border: 1.5px solid var(--line) !important;
+	color: var(--ink) !important;
+}
+
+.order-page .order-main-content .total-price-box .pay-button {
+	background: var(--mint-500) !important;
+	color: #fff !important;
+	border-radius: 999px !important;
+	text-transform: none !important;
+	font-weight: 700 !important;
+	box-shadow: 0 10px 18px -10px rgba(31, 190, 131, .5) !important;
+}
+
+.order-page .order-main-content .total-price-box .verify-button {
+	background: var(--blue-600) !important;
+	color: #ffffff !important;
+	border-radius: 999px !important;
+	text-transform: none !important;
+	font-weight: 700 !important;
+	box-shadow: 0 10px 20px -10px rgba(47, 111, 237, .55) !important;
+}
+
+.order-page .order-main-content .order-main-box .total-price-box .box-total {
+	position: relative;
+	max-width: none;
+	height: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+}
+
+.order-page .total-price-box .box-total p {
+	margin-left: 0;
+	margin-right: 16px;
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 13px;
+	line-height: normal;
+	color: var(--muted);
+}
+
+.order-page .total-price-box .box-total img {
+	display: none;
+}
+
+.order-page .total-price-box .box-total .data-compl {
+	font-family: "Poppins", sans-serif;
+	font-style: normal;
+	font-weight: 800;
+	font-size: 14px;
+	line-height: normal;
+	color: var(--blue-700);
+}
+
+.order-page .total-price-box .data-compl {
+	font-family: "Poppins", sans-serif;
+	font-size: 12px;
+	color: var(--muted);
+}
+
+/* ===================== PER-ITEM RETURN BUTTON / BADGE (Finished Orders) ===================== */
+.order-page .orders-name-price .item-return-btn {
+	flex-shrink: 0;
+	margin-left: 16px;
+	padding: 7px 14px;
+	border-radius: var(--r-sm);
+	border: 1.5px solid var(--line);
+	background: var(--paper);
+	color: var(--ink);
+	font-family: "Poppins", sans-serif;
+	font-weight: 700;
+	font-size: 12px;
+	cursor: pointer;
+	transition: border-color .15s ease, color .15s ease;
+}
+
+.order-page .orders-name-price .item-return-btn:hover {
+	border-color: var(--red-500);
+	color: var(--red-500);
+}
+
+.order-page .orders-name-price .item-returned-badge {
+	flex-shrink: 0;
+	margin-left: 16px;
+	padding: 6px 12px;
+	border-radius: var(--r-sm);
+	background: var(--pink-100);
+	color: var(--red-500);
+	font-family: "Poppins", sans-serif;
+	font-weight: 700;
+	font-size: 11.5px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+}
+
+.order-page .orders-name-price.returned {
+	opacity: .6;
+}
+
+.order-page .orders-name-price.returned .title-dish {
+	text-decoration: line-through;
+}
+
+/* ===================== RETURN / CANCEL REASON NOTE (Returned Orders tab) ===================== */
+.order-page .return-reason-note {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 4px 24px 0;
+	padding: 12px 16px;
+	background: var(--paper-2);
+	border: 1px dashed var(--line);
+	border-radius: var(--r-sm);
+}
+
+.order-page .return-reason-note-label {
+	font-family: "Poppins", sans-serif;
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+	color: var(--red-500);
+}
+
+.order-page .return-reason-note-text {
+	font-size: 13px;
+	font-style: italic;
+	color: var(--ink);
+}
+
+/* ===================== RETURN REASON MODAL ===================== */
+.return-modal {
+	width: min(480px, 88vw);
+	padding: 32px 30px 26px;
+	background: var(--paper);
+	border-radius: var(--r-lg);
+}
+
+.return-modal-icon {
+	width: 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: var(--pink-100);
+	color: var(--red-500);
+	font-size: 22px;
+	margin-bottom: 14px;
+}
+
+.return-modal h3 {
+	margin: 0 0 6px;
+	font-family: "Poppins", sans-serif;
+	font-size: 20px;
+	font-weight: 800;
+	color: var(--ink);
+}
+
+.return-modal-sub {
+	margin: 0 0 22px;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--muted);
+}
+
+.return-reason-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.return-reason-chip {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-radius: var(--r-sm);
+	border: 1.5px solid var(--line);
+	background: var(--paper-2);
+	color: var(--ink);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-align: left;
+	transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+
+.return-reason-chip:hover {
+	border-color: var(--blue-300);
+	transform: translateY(-1px);
+}
+
+.return-reason-chip.active {
+	border-color: var(--red-500);
+	background: var(--pink-100);
+	color: var(--red-500);
+}
+
+.return-reason-emoji {
+	font-size: 16px;
+	line-height: 1;
+}
+
+.return-detail-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--muted);
+}
+
+.return-detail-input {
+	width: 100%;
+	box-sizing: border-box;
+	resize: vertical;
+	border: 1.5px solid var(--line);
+	border-radius: var(--r-sm);
+	padding: 10px 12px;
+	font-family: inherit;
+	font-size: 13px;
+	color: var(--ink);
+	background: var(--paper-2);
+	outline: none;
+	margin-bottom: 24px;
+}
+
+.return-detail-input:focus {
+	border-color: var(--blue-400);
+}
+
+.return-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+}
+
+.return-modal-cancel {
+	padding: 10px 18px;
+	border-radius: var(--r-sm);
+	border: 1.5px solid var(--line);
+	background: var(--paper);
+	color: var(--muted);
+	font-weight: 700;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.return-modal-submit {
+	padding: 10px 20px;
+	border-radius: var(--r-sm);
+	border: none;
+	background: var(--red-500);
+	color: #fff;
+	font-weight: 700;
+	font-size: 13px;
+	cursor: pointer;
+	transition: opacity .15s ease;
+}
+
+.return-modal-submit:disabled {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+.return-modal-submit:not(:disabled):hover {
+	opacity: .9;
+}

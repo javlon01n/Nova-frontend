@@ -1,0 +1,577 @@
+/* ===================== SHARED STICKY NAV (Home + Other) ===================== */
+.home-navbar,
+.other-navbar {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: none;
+}
+
+.home-navbar a,
+.other-navbar a {
+    text-decoration: none;
+}
+
+.home-navbar .navbar-container,
+.other-navbar .navbar-container {
+    margin-top: 0;
+    height: auto;
+    max-width: 1300px !important;
+}
+
+.home-navbar .menu,
+.other-navbar .menu {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: 64px;
+    padding: 0 8px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.home-navbar .menu .brand-logo,
+.other-navbar .menu .brand-logo {
+    width: 100px !important;
+    height: 100px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.home-navbar .menu .brand-cluster,
+.other-navbar .menu .brand-cluster,
+.home-navbar .menu .account-cluster,
+.other-navbar .menu .account-cluster {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.home-navbar .menu .links,
+.other-navbar .menu .links {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+}
+
+.home-navbar .menu .links a,
+.other-navbar .menu .links a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+    transition: background 0.15s, color 0.15s;
+}
+
+.home-navbar .menu .links a:hover,
+.other-navbar .menu .links a:hover {
+    background: var(--blue-50);
+    color: var(--blue-600);
+}
+
+.home-navbar .menu .links a.underline,
+.other-navbar .menu .links a.underline {
+    background: var(--blue-600);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -8px rgba(47, 111, 237, 0.55);
+}
+
+.home-navbar .underline,
+.other-navbar .underline {
+    border-bottom: none !important;
+}
+
+.home-navbar .hover-line:after,
+.other-navbar .hover-line:after {
+    display: none;
+}
+
+/* search pill (visual, sits between links and cart) */
+.home-navbar .nav-search,
+.other-navbar .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 260px;
+    max-width: 30vw;
+    flex-shrink: 0;
+    margin-left: auto;
+    background: var(--blue-50);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+}
+
+.home-navbar .nav-search input,
+.other-navbar .nav-search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+}
+
+.home-navbar .nav-search svg,
+.other-navbar .nav-search svg {
+    color: var(--blue-600);
+    flex-shrink: 0;
+}
+
+.home-navbar .menu .account-cluster .login-button,
+.other-navbar .menu .account-cluster .login-button {
+    background: var(--blue-600) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 10px 22px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    box-shadow: 0 10px 20px -10px rgba(47, 111, 237, 0.55);
+    flex-shrink: 0;
+}
+
+.home-navbar .menu img[style]:not(.brand-logo),
+.other-navbar .menu img[style]:not(.brand-logo) {
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.2) !important;
+    border: 2px solid var(--blue-500) !important;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ===================== HOME HERO: single banner + logo badge ===================== */
+.home-navbar .hero-banner {
+    position: relative;
+    overflow: hidden;
+    margin-top: 26px;
+    margin-bottom: 34px;
+    border-radius: var(--r-xl);
+    padding: 54px 56px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(100deg, #cfe0ff 0%, #d9e6ff 30%, #ffe6f2 62%, #ffcfe6 100%);
+}
+
+.home-navbar .hero-left {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+}
+
+.home-navbar .hero-left .head-main-txt {
+    font-family: "Poppins", sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.home-navbar .hero-left .wel-txt {
+    margin-top: 14px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 400px;
+}
+
+.home-navbar .hero-left .hero-actions {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.home-navbar .hero-left .pill-cta {
+    background: linear-gradient(120deg, var(--orange-500), var(--pink-500));
+    color: #fff;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 16px 28px -12px rgba(255, 77, 141, .5);
+    transition: transform .15s;
+}
+
+.home-navbar .hero-left .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: var(--pink-600);
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1.5px solid var(--line);
+    cursor: pointer;
+    box-shadow: 0 10px 20px -14px rgba(15, 23, 42, .2);
+    transition: transform .15s;
+}
+
+.home-navbar .hero-left button:hover {
+    transform: translateY(-2px);
+}
+
+.home-navbar .hero-left .feature-row {
+    margin-top: 34px;
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.home-navbar .hero-left .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-navbar .hero-left .feature-item svg {
+    flex-shrink: 0;
+}
+
+.home-navbar .hero-left .feature-item b {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.home-navbar .hero-left .feature-item span {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+}
+
+/* ---- right side: circular NOVA badge with color-matched glow ---- */
+.home-navbar .hero-right {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 380px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-navbar .hero-right .badge-glow {
+    position: absolute;
+    width: 220px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(42px);
+    opacity: .55;
+    z-index: 0;
+}
+
+.home-navbar .hero-right .badge-glow.blue {
+    left: -37px;
+    top: 25%;
+    background: var(--blue-500);
+}
+
+.home-navbar .hero-right .badge-glow.pink {
+    right: -35px;
+    top: 25%;
+    background: var(--pink-500);
+}
+
+.home-navbar .hero-right .hero-badge-img {
+    position: relative;
+    z-index: 2;
+    width: 99%;
+    height: 99%;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 40px rgba(15, 23, 42, .25));
+}
+
+/* ---- lamp glow spilling beneath the badge (bright core + soft halo, screen-blended so it truly "shines") ---- */
+.home-navbar .hero-right .lamp-glow {
+    /* position: absolute;
+    bottom: -60px;
+    width: 58%;
+    height: 150px;
+    z-index: 0;
+    pointer-events: none; */
+}
+
+.home-navbar .hero-right .lamp-glow.blue {
+    left: -6%;
+}
+
+.home-navbar .hero-right .lamp-glow.pink {
+    right: -6%;
+}
+
+.home-navbar .hero-right .lamp-glow .lamp-halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    filter: blur(26px);
+    mix-blend-mode: screen;
+    opacity: .85;
+}
+
+.home-navbar .hero-right .lamp-glow.blue .lamp-halo {
+    background: radial-gradient(ellipse at center, var(--blue-400) 0%, var(--blue-600) 48%, transparent 74%);
+}
+
+
+.home-navbar .hero-right .lamp-glow.pink .lamp-halo {
+    background: radial-gradient(ellipse at center, #ff8ab3 0%, var(--pink-600) 48%, transparent 74%);
+}
+
+.home-navbar .hero-right .lamp-glow .lamp-core {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    transform: translate(-50%, -50%);
+    width: 84%;
+    height: 62%;
+    border-radius: 50%;
+    filter: blur(10px);
+    mix-blend-mode: screen;
+    opacity: .95;
+}
+
+.home-navbar .hero-right .lamp-glow.blue .lamp-core {
+    background: radial-gradient(circle, #ffffff 0%, var(--blue-300) 40%, transparent 78%);
+}
+
+.home-navbar .hero-right .lamp-glow.pink .lamp-core {
+    background: radial-gradient(circle, #ffffff 0%, #ffb8d6 40%, transparent 78%);
+}
+
+/* ---- rotating light rays, so it genuinely reads as a shining lamp ---- */
+.home-navbar .hero-right .lamp-glow .lamp-rays {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 130px;
+    height: 130px;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    opacity: .8;
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .5) 45%, transparent 72%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .5) 45%, transparent 72%);
+}
+
+.home-navbar .hero-right .lamp-glow.blue .lamp-rays {
+    background: repeating-conic-gradient(from 0deg, var(--blue-300) 0deg 2.2deg, transparent 2.2deg 30deg);
+}
+
+.home-navbar .hero-right .lamp-glow.pink .lamp-rays {
+    background: repeating-conic-gradient(from 15deg, #ffb8d6 0deg 2.2deg, transparent 2.2deg 30deg);
+}
+
+.home-navbar .hero-right .lamp-glow .lamp-core::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 26px 8px rgba(255, 255, 255, .95);
+}
+
+/* ===================== OTHER PAGES: compact page banner ===================== */
+.other-navbar {
+    height: auto;
+}
+
+.other-navbar .navbar-container {
+    margin-top: 0;
+}
+
+/* ===================== BASKET DROPDOWN ===================== */
+.basket-frame {
+    position: relative;
+    padding: 10px 4px 0px 4px;
+    width: 420px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border-radius: var(--r-lg);
+}
+
+.basket-frame .all-check-box {
+    padding: 0px 12px;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: var(--blue-50);
+    border-radius: 999px;
+    color: var(--blue-700);
+    font-weight: 700;
+    font-size: 13.5px;
+}
+
+.basket-frame .basket-info-box {
+    position: relative;
+    margin-top: 10px;
+    padding: 8px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+.basket-info-box .product-img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    box-shadow: none;
+    border-radius: var(--r-sm);
+}
+
+.basket-info-box .product-name {
+    margin-left: 12px;
+    width: 165px;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.basket-info-box .product-price {
+    width: 70px;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--blue-700);
+}
+
+.basket-frame .cancel-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.basket-frame .basket-order {
+    margin-top: 10px;
+    width: 100%;
+    height: auto;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+}
+
+.basket-order .price {
+    width: auto;
+    display: flex;
+    font-family: "Poppins", sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.basket-order button {
+    background: var(--blue-600) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    text-transform: none !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 20px -10px rgba(47, 111, 237, .55) !important;
+}
+
+.basket-frame .orders-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+}
+
+.basket-frame .orders-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.basket-frame .orders-wrapper::-webkit-scrollbar-thumb {
+    background-color: var(--blue-400);
+    border-radius: 5px;
+}
+
+.basket-frame .orders-wrapper::-webkit-scrollbar-track {
+    background: var(--blue-50);
+}
+
+.basket-frame .orders-main-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-top: 6px;
+    width: 100%;
+    height: 260px;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 980px) {
+    .home-navbar .menu .links,
+    .other-navbar .menu .links {
+        display: none;
+    }
+
+    .home-navbar .nav-search,
+    .other-navbar .nav-search {
+        display: none;
+    }
+
+    .home-navbar .hero-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .home-navbar .hero-left {
+        max-width: 100%;
+    }
+
+    .home-navbar .hero-left .feature-row {
+        justify-content: center;
+    }
+}

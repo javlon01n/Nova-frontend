@@ -1,0 +1,92 @@
+:root {
+  --blue-700: #1d4ed8;
+  --blue-600: #2f6fed;
+  --blue-500: #4c86ff;
+  --blue-400: #82b4ff;
+  --blue-300: #adcbff;
+  --blue-100: #e7efff;
+  --blue-50: #f3f7fb;
+  --cyan-600: #0ea5b7;
+  --cyan-500: #12bfd1;
+  --cyan-100: #e1f8fa;
+  --mint-600: #0e9e6b;
+  --mint-500: #1fbe83;
+  --mint-100: #e3faf0;
+  --orange-600: #e8630f;
+  --orange-500: #ff7a30;
+  --orange-100: #ffeddf;
+  --pink-600: #e23c7e;
+  --pink-500: #ff4d8d;
+  --pink-100: #ffe6ef;
+  --yellow-500: #ffc93b;
+  --yellow-400: #ffc93b;
+  --yellow-100: #fff6dc;
+  --lilac-500: #8b6fea;
+  --lilac-100: rgba(139, 111, 234, 0.14);
+  --red-500: #f0334d;
+  --ink: #131a2c;
+  --muted: #6b7280;
+  --paper: #ffffff;
+  --paper-2: #f8f9fc;
+  --line: #e7eaf3;
+  --r-xl: 26px;
+  --r-lg: 20px;
+  --r-md: 15px;
+  --r-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f7fb;
+  color: var(--ink);
+}
+
+.grad-text {
+  background: linear-gradient(100deg, var(--blue-600), var(--pink-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-float infinite 3s ease-in-out;
+  }
+}
+
+.App-header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+}
+
+.App-link {
+  color: rgb(112, 76, 182);
+}
+
+@keyframes App-logo-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}

@@ -1,0 +1,162 @@
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #101a33;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue-600) 0%, var(--blue-600) 35%, var(--pink-500) 60%, var(--pink-500) 100%);
+}
+
+.footer-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 111, 237, .22), transparent 70%);
+  top: -140px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.footer-glow2 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 77, 141, .16), transparent 70%);
+  bottom: -100px;
+  left: 8%;
+  pointer-events: none;
+}
+
+.site-footer .footer-grid {
+  position: relative;
+  z-index: 2;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 0 34px;
+}
+
+.site-footer .footer-brand {
+  width: 320px;
+}
+
+.site-footer .footer-logo {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+
+.site-footer .foot-desc-txt {
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.62);
+  max-width: 300px;
+}
+
+.site-footer .sns-context {
+  margin-top: 20px;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.site-footer .sns-context svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition: background 0.18s, transform 0.18s;
+  cursor: pointer;
+}
+
+.site-footer .sns-context svg:hover {
+  background: var(--blue-600);
+  transform: translateY(-3px);
+}
+
+.site-footer .footer-col {
+  min-width: 130px;
+}
+
+.site-footer .foot-category-title {
+  width: auto;
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 16px;
+}
+
+.site-footer .foot-category-link {
+  margin-top: 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: normal;
+}
+
+.site-footer .foot-category-link a,
+.site-footer .foot-category-link span {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.site-footer .foot-category-link a:hover {
+  color: var(--blue-400);
+}
+
+.site-footer .foot-contact-link span {
+  cursor: default;
+}
+
+.site-footer .footer-bottom {
+  position: relative;
+  z-index: 2;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0 26px;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 860px) {
+  .site-footer .footer-grid {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
