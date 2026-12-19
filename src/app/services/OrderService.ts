@@ -26,6 +26,8 @@ class OrderService {
                     itemQuantity: cartItem.quantity,
                     itemPrice: cartItem.price,
                     productId: cartItem._id,
+                    productSize: cartItem.size,
+                    productColor: cartItem.color,
                 };
             });
 

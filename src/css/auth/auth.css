@@ -2,7 +2,7 @@
 .auth-page {
     display: flex;
     flex-direction: row;
-    min-height: calc(100vh - 64px);
+    min-height: 100vh;
     background:
         radial-gradient(130% 100% at 28% 16%, #14294f 0%, transparent 55%),
         radial-gradient(110% 110% at 72% 85%, #0c1c3c 0%, transparent 60%),

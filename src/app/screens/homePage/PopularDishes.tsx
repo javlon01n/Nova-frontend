@@ -8,6 +8,7 @@ import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
+import { getDefaultVariant } from "../../../lib/productVariant";
 
 interface PopularDishesProps {
     onAdd: (item: CartItem) => void
@@ -38,6 +39,8 @@ export default function PopularDishes(props: PopularDishesProps) {
                             const percentOff = hasDiscount
                                 ? Math.round(100 - (item.productPrice / (item.productOriginalPrice as number)) * 100)
                                 : 0;
+                            const variant = getDefaultVariant(item);
+                            const inStock = !!variant && variant.stock > 0;
                             return (
                                 <div className={"card"} key={item._id} onClick={() => history.push(`/products/${item._id}`)}>
                                     <div className={"card-media"} style={{ backgroundImage: `url(${serverApi}/${item.productImages[0]})` }}>
@@ -45,9 +48,13 @@ export default function PopularDishes(props: PopularDishesProps) {
                                         <button className={likedIds.has(item._id) ? "wish-fab on" : "wish-fab"} onClick={(e) => { e.stopPropagation(); toggleLike(item._id); }}>
                                             <FavoriteBorderIcon sx={{ fontSize: 16 }} />
                                         </button>
-                                        <button className={"cart-fab"} onClick={(e) => {
+                                        <button className={"cart-fab"} disabled={!inStock} onClick={(e) => {
                                             e.stopPropagation();
-                                            onAdd({ _id: item._id, quantity: 1, name: item.productName, price: item.productPrice, image: item.productImages[0] });
+                                            if (!variant || !inStock) return;
+                                            onAdd({
+                                                _id: item._id, quantity: 1, name: item.productName, price: item.productPrice, image: item.productImages[0],
+                                                size: variant.size, color: variant.color, colorHex: variant.colorHex, maxStock: variant.stock,
+                                            });
                                         }}>
                                             <ShoppingBagIcon sx={{ fontSize: 16 }} />
                                         </button>

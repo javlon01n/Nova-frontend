@@ -56,7 +56,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
       const orderId = e.target.value;
       const input: OrderUpdateInput = {
         orderId: orderId,
-        orderStatus: OrderStatus.PROCESS,
+        orderStatus: OrderStatus.FINISH,
       };
 
       const confirmation = window.confirm(
@@ -65,7 +65,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
       if (confirmation) {
         const order = new OrderService();
         await order.updateOrder(input);
-        setValue("2");
+        setValue("3");
         setOrderBuilder(new Date());
       }
     } catch (err) {

@@ -9,6 +9,7 @@ import { Product } from "../../../lib/types/product";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
 import { CartItem } from "../../../lib/types/search";
+import { getDefaultVariant } from "../../../lib/productVariant";
 //@ts-ignore
 import "../../../css/products.css";
 
@@ -110,13 +111,8 @@ export default function FavoritesPage(props: FavoritesPageProps) {
                                 Kids
                             </Button>
                             <Button className={"cat-chip"} variant={"contained"} color={"secondary"}
-                                startIcon={<span className={"chip-dot"} style={{ background: "var(--cyan-600)" }} />}
-                                onClick={() => goToCollection(ProductCollection.NEW_ARRIVALS)}>
-                                New Arrivals
-                            </Button>
-                            <Button className={"cat-chip"} variant={"contained"} color={"secondary"}
                                 startIcon={<span className={"chip-dot"} style={{ background: "var(--orange-500)" }} />}
-                                onClick={() => goToCollection(ProductCollection.SALE)}>
+                                onClick={() => history.push("/products?onSale=true")}>
                                 Sale
                             </Button>
                             <Button className={"cat-chip"} variant={"contained"} color={"primary"}
@@ -131,7 +127,10 @@ export default function FavoritesPage(props: FavoritesPageProps) {
                             {!loading && sortedItems.length === 0 ? (
                                 <Box className="no-data">You haven't liked any products yet.</Box>
                             ) : (
-                                sortedItems.map((product) => (
+                                sortedItems.map((product) => {
+                                  const variant = getDefaultVariant(product);
+                                  const inStock = !!variant && variant.stock > 0;
+                                  return (
                                     <Stack key={product._id} className={"product-card"} onClick={() => history.push(`/products/${product._id}`)}>
                                         <Stack
                                             className={"product-img"}
@@ -140,16 +139,21 @@ export default function FavoritesPage(props: FavoritesPageProps) {
                                             <button className={"wish-fab on"} onClick={(e) => { e.stopPropagation(); toggleLike(product._id); }}>
                                                 <FavoriteBorderIcon sx={{ fontSize: 16 }} />
                                             </button>
-                                            <button className={"cart-fab"}
+                                            <button className={"cart-fab"} disabled={!inStock}
                                                 onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    if (!variant || !inStock) return;
                                                     onAdd({
                                                         _id: product._id,
                                                         quantity: 1,
                                                         name: product.productName,
                                                         price: product.productPrice,
-                                                        image: product.productImages[0]
+                                                        image: product.productImages[0],
+                                                        size: variant.size,
+                                                        color: variant.color,
+                                                        colorHex: variant.colorHex,
+                                                        maxStock: variant.stock,
                                                     });
-                                                    e.stopPropagation();
                                                 }}
                                             >
                                                 <ShoppingBagIcon sx={{ fontSize: 16 }} />
@@ -163,7 +167,8 @@ export default function FavoritesPage(props: FavoritesPageProps) {
                                             </div>
                                         </Box>
                                     </Stack>
-                                ))
+                                  );
+                                })
                             )}
                         </Stack>
                     </Stack>

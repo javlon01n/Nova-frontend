@@ -1,5 +1,6 @@
 import { Container, Stack } from "@mui/material";
 import { useHistory } from "react-router-dom";
+import { ProductCollection } from "../../../lib/enums/product.enum";
 
 export default function CollectionBanners() {
     const history = useHistory();
@@ -20,7 +21,7 @@ export default function CollectionBanners() {
                             <span className={"eyebrow-lbl"}>For Him</span>
                             <h2>Men's Collection</h2>
                             <p>Sharp fits for everyday confidence — new arrivals weekly.</p>
-                            <button onClick={() => history.push("/products?collection=DISH")}>Shop Now</button>
+                            <button onClick={() => history.push(`/products?collection=${ProductCollection.MAN}`)}>Shop Now</button>
                         </div>
                         <div className={"hero-photo"} style={{ backgroundImage: "url(/img/fon1.png)" }} />
                     </div>
@@ -36,7 +37,7 @@ export default function CollectionBanners() {
                             <span className={"eyebrow-lbl"}>For Her</span>
                             <h2>Women's Collection</h2>
                             <p>Elevated silhouettes and soft textures for every occasion.</p>
-                            <button onClick={() => history.push("/products?collection=SALAD")}>Shop Now</button>
+                            <button onClick={() => history.push(`/products?collection=${ProductCollection.WOMAN}`)}>Shop Now</button>
                         </div>
                         <div className={"hero-photo2"} style={{ backgroundImage: "url(/img/fon2.png)" }} />
                     </div>

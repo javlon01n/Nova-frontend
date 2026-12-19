@@ -248,10 +248,6 @@ export default function NovaIntro({ onFinish, loop = true }: NovaIntroProps) {
         .nova-intro{
           position:absolute; inset:0; overflow:hidden;
           display:flex; align-items:center; justify-content:center;
-          background:
-            radial-gradient(130% 100% at 28% 16%, #14294f 0%, transparent 55%),
-            radial-gradient(110% 110% at 72% 85%, #0c1c3c 0%, transparent 60%),
-            #050b19;
         }
         .nova-intro::after{
           content:""; position:absolute; left:20%; right:20%; bottom:12%;

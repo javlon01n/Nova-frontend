@@ -61,6 +61,8 @@ export default function LoginPage() {
 
         <p className={"auth-switch"}>
           First time here? <span onClick={() => history.push("/signup")}>Create an account</span>
+          <br />
+          <span onClick={() => history.push("/")}>← Back to home</span>
         </p>
       </div>
     </AuthLayout>

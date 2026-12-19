@@ -1,9 +1,8 @@
 import React from "react";
-import Statistics from "./Statistics";
+import Accessories from "./Accessories";
 import PopularDishes from "./PopularDishes";
 import CollectionBanners from "./CollectionBanners";
 import NewDishes from "./NewDishes";
-import Advertisement from "./Advertisements";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events"
 import InfoStrip from "./InfoStrip";
@@ -18,12 +17,11 @@ interface HomePageProps {
 export default function HomePage(props: HomePageProps) {
     const { onAdd } = props;
     return <div className={"homepage"} >
-        <Statistics />
+        <Accessories />
         <PopularDishes onAdd={onAdd} />
-        <CollectionBanners />
         <NewDishes onAdd={onAdd} />
+        <CollectionBanners />
         <ActiveUsers onAdd={onAdd} />
-        <Advertisement />
         <Events />
         <InfoStrip />
     </div>;

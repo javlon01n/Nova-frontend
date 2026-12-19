@@ -65,6 +65,8 @@ export default function SignupPage() {
 
         <p className={"auth-switch"}>
           Already have an account? <span onClick={() => history.push("/login")}>Sign in</span>
+          <br />
+          <span onClick={() => history.push("/")}>← Back to home</span>
         </p>
       </div>
     </AuthLayout>

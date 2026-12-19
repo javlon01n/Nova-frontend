@@ -30,10 +30,7 @@ export interface MemberInput {
 }
 
 export interface GoogleLoginInput {
-    email: string;
-    name?: string;
-    picture?: string;
-    googleId: string;
+    credential: string; // Google Identity Services bergan ID token (backend Google orqali tekshiradi)
 }
 
 export interface MemberUpdateInput {

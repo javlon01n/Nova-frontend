@@ -1,4 +1,5 @@
 import { OrderStatus } from "../enums/order.enum";
+import { ProductSize } from "../enums/product.enum";
 import { Product } from "./product";
 
 
@@ -6,6 +7,8 @@ export interface OrderItemInput {
     itemQuantity: number;
     itemPrice: number;
     productId: string;
+    productSize: ProductSize;
+    productColor: string;
     orderId?: string;
 }
 
@@ -28,6 +31,8 @@ export interface OrderItem {
     itemPrice: number;
     orderId: string;
     productId: string;
+    productSize: ProductSize;
+    productColor: string;
     itemStatus?: OrderStatus;
     itemCancelReason?: string;
     createdAt: Date;

@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import { height, Stack } from "@mui/system";
 import { NavLink, useHistory } from "react-router-dom";
 import Basket from "./Basket";
+import HeroCarousel from "../HeroCarousel";
 import React, { useEffect, useState } from 'react'
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -148,55 +149,9 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                 </Stack>
 
 
-                <Stack className={"hero-banner"}>
-                    <div className={"hero-left"}>
-                        <div className={"head-main-txt"}>
-                            Wear Confidence, <span className="grad-text">Own Your Style</span>
-                        </div>
-                        <div className={"wel-txt"}>
-                            Trendy collections for men, women &amp; kids. New styles land every week.
-                        </div>
-                        <div className={"hero-actions"}>
-                            <button className={"pill-cta"} onClick={() => history.push("/products")}>
-                                Shop Now
-                            </button>
-                            <button className={"btn-outline"} onClick={() => window.location.assign("/products")}>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                                View Lookbook
-                            </button>
-                        </div>
-                        <div className={"feature-row"}>
-                            <div className={"feature-item"}>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue-600)" strokeWidth={1.7}><rect x="1" y="7" width="14" height="10" /><path d="M15 10h4l3 3v4h-7z" /><circle cx="6" cy="19" r="1.6" /><circle cx="17.5" cy="19" r="1.6" /></svg>
-                                <div><b>Free Shipping</b><span>On orders over $100</span></div>
-                            </div>
-                            <div className={"feature-item"}>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pink-500)" strokeWidth={1.7}><path d="M4 4v6h6M20 20v-6h-6" /><path d="M5 15a8 8 0 0 0 14.5 3M19 9A8 8 0 0 0 4.5 6" /></svg>
-                                <div><b>Easy Returns</b><span>Within 5 days</span></div>
-                            </div>
-                            <div className={"feature-item"}>
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--orange-500)" strokeWidth={1.7}><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" /></svg>
-                                <div><b>Secure Payment</b><span>100% protected</span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className={"hero-right"}>
-                        <div className={"badge-glow blue"} />
-                        <div className={"badge-glow pink"} />
-                        <img className={"hero-badge-img"} src={"/icons/IMAGE.png"} alt="NOVA — Men, Women, Kids" />
-                        <div className={"lamp-glow blue"}>
-                            <span className={"lamp-halo"} />
-                            <span className={"lamp-rays"} />
-                            <span className={"lamp-core"} />
-                        </div>
-                        <div className={"lamp-glow pink"}>
-                            <span className={"lamp-halo"} />
-                            <span className={"lamp-rays"} />
-                            <span className={"lamp-core"} />
-                        </div>
-                    </div>
-                </Stack>
+                <div className={"hero-carousel-frame"}>
+                    <HeroCarousel />
+                </div>
 
             </Container>
         </div >

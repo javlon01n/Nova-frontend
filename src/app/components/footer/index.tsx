@@ -5,6 +5,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import { Link } from "react-router-dom";
 import { useGlobals } from "../../hooks/useGlobals";
+import { ProductCollection } from "../../../lib/enums/product.enum";
 
 export default function Footer() {
   const { authMember } = useGlobals();
@@ -31,9 +32,9 @@ export default function Footer() {
           <Box className="footer-col">
             <Box className="foot-category-title">Catalog</Box>
             <Box className="foot-category-link">
-              <Link to="/products">Men</Link>
-              <Link to="/products">Women</Link>
-              <Link to="/products">Kids</Link>
+              <Link to={`/products?collection=${ProductCollection.MAN}`}>Men</Link>
+              <Link to={`/products?collection=${ProductCollection.WOMAN}`}>Women</Link>
+              <Link to={`/products?collection=${ProductCollection.KIDS}`}>Kids</Link>
             </Box>
           </Box>
 
@@ -49,9 +50,9 @@ export default function Footer() {
           <Box className="footer-col">
             <Box className="foot-category-title">Contact</Box>
             <Box className="foot-category-link foot-contact-link">
-              <span>+1 (415) 555-0132</span>
+              <span>+82 10 3977 6066</span>
               <span>hello@nova.com</span>
-              <span>123 Market Street, San Francisco</span>
+              <span>230번길 60 Convensia-daero, Yeonsu-gu, Incheon, South Korea</span>
             </Box>
           </Box>
         </Stack>

@@ -3,7 +3,6 @@ import { OrdersPageState } from '../../../lib/types/screen';
 
 const initialState: OrdersPageState = {
     pausedOrders: [], //4
-    processOrders: [],
     finishedOrders: [],
 };
 
@@ -15,17 +14,13 @@ const homePageSlice = createSlice({
             state.pausedOrders = action.payload //3
         },
 
-        setProcessOrders: (state, action) => {
-            state.processOrders = action.payload
-        },
-
         setFinishedOrders: (state, action) => {
             state.finishedOrders = action.payload
         },
     }
 });
 
-export const { setPausedOrders, setProcessOrders, setFinishedOrders } = homePageSlice.actions;
+export const { setPausedOrders, setFinishedOrders } = homePageSlice.actions;
 
 const OrdersPageReducer = homePageSlice.reducer;
 export default OrdersPageReducer;  

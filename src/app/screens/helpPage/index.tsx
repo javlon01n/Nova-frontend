@@ -13,14 +13,45 @@ import TabPanel from "@mui/lab/TabPanel";
 import "../../../css/help.css";
 import { faq } from "../../../lib/data/faq";
 import { terms } from "../../../lib/data/terms";
+import MessageService from "../../services/MessageService";
+import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
 
 export default function HelpPage() {
   const [value, setValue] = React.useState("1");
+  const [contactForm, setContactForm] = React.useState({
+    messageName: "",
+    messageEmail: "",
+    messageText: "",
+  });
+  const [sending, setSending] = React.useState(false);
 
   /** HANDLERS **/
 
   const handleChange = (e: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
+  };
+
+  const handleContactField =
+    (field: keyof typeof contactForm) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setContactForm({ ...contactForm, [field]: e.target.value });
+    };
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactForm.messageName || !contactForm.messageEmail || !contactForm.messageText) return;
+
+    try {
+      setSending(true);
+      const messageService = new MessageService();
+      await messageService.createMessage(contactForm);
+      await sweetTopSmallSuccessAlert("Message sent!");
+      setContactForm({ messageName: "", messageEmail: "", messageText: "" });
+    } catch (err) {
+      await sweetErrorHandling(err);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -87,31 +118,39 @@ export default function HelpPage() {
                       <p>Fill out below form to send a message!</p>
                     </Box>
                     <form
-                      action={"#"}
-                      method={"POST"}
                       className={"admin-letter-frame"}
+                      onSubmit={handleContactSubmit}
                     >
                       <div className={"admin-input-box"}>
                         <label>Your name</label>
                         <input
                           type={"text"}
-                          name={"memberNick"}
+                          name={"messageName"}
                           placeholder={"Type your name here"}
+                          value={contactForm.messageName}
+                          onChange={handleContactField("messageName")}
+                          required
                         />
                       </div>
                       <div className={"admin-input-box"}>
                         <label>Your email</label>
                         <input
-                          type={"text"}
-                          name={"memberEmail"}
+                          type={"email"}
+                          name={"messageEmail"}
                           placeholder={"Type your email here"}
+                          value={contactForm.messageEmail}
+                          onChange={handleContactField("messageEmail")}
+                          required
                         />
                       </div>
                       <div className={"admin-input-box"}>
                         <label>Message</label>
                         <textarea
-                          name={"memberMsg"}
+                          name={"messageText"}
                           placeholder={"Your message"}
+                          value={contactForm.messageText}
+                          onChange={handleContactField("messageText")}
+                          required
                         ></textarea>
                       </div>
                       <Box
@@ -119,7 +158,7 @@ export default function HelpPage() {
                         justifyContent={"flex-end"}
                         sx={{ mt: "30px" }}
                       >
-                        <Button type={"submit"} variant="contained">
+                        <Button type={"submit"} variant="contained" disabled={sending}>
                           Send
                         </Button>
                       </Box>

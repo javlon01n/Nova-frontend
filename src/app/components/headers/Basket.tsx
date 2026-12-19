@@ -57,6 +57,13 @@ export default function Basket(props: BAsketProps) {
         return;
       }
 
+      const unavailable = cartItems.find((item) => item.quantity > item.maxStock);
+      if (unavailable) {
+        throw new Error(
+          `"${unavailable.name}" (${unavailable.size} / ${unavailable.color}) is no longer available in that quantity — please remove it or lower the quantity before ordering.`
+        );
+      }
+
       const order = new OrderService();
 
       await order.createOrder(cartItems)
@@ -148,17 +155,22 @@ export default function Basket(props: BAsketProps) {
                 const imagePath = `${serverApi}/${item.image}`
 
                 return (
-                  <Box className={"basket-info-box"} key={item._id}>
+                  <Box className={"basket-info-box"} key={`${item._id}-${item.size}-${item.color}`}>
                     <div className={"cancel-btn"}>
                       <CancelIcon color={"primary"} onClick={() => onDelete(item)} />
                     </div>
                     <img src={imagePath} className={"product-img"} />
-                    <span className={"product-name"}>{item.name}</span>
+                    <div className={"product-info"}>
+                      <span className={"product-name"}>{item.name}</span>
+                      <span className={"product-variant"}>
+                        {item.size} <i style={{ background: item.colorHex }} className={"variant-dot"} /> {item.color}
+                      </span>
+                    </div>
                     <p className={"product-price"}>${item.price} x {item.quantity}</p>
                     <Box sx={{ minWidth: 120 }}>
                       <div className="col-2">
                         <button onClick={() => onRemove(item)} className="remove">-</button>{" "}
-                        <button onClick={() => onAdd(item)} className="add">+</button>
+                        <button onClick={() => onAdd(item)} className="add" disabled={item.quantity >= item.maxStock}>+</button>
                       </div>
                     </Box>
                   </Box>

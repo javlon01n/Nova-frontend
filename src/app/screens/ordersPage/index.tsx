@@ -5,12 +5,11 @@ import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PausedOrders from "./PausedOrders";
-import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
 import CancelledOrders from "./CancelledOrders";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setPausedOrders, setProcessOrders, setFinishedOrders } from "./slice";
+import { setPausedOrders, setFinishedOrders } from "./slice";
 import { Order, OrderInquiry } from "../../../lib/types/order";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
@@ -25,11 +24,10 @@ import { MemberType } from "../../../lib/enums/member.enum";
 
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
-  setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
   setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
 });
 export default function OrdersPage() {
-  const { setPausedOrders, setProcessOrders, setFinishedOrders } =
+  const { setPausedOrders, setFinishedOrders } =
     actionDispatch(useDispatch());
   const { orderBuilder, authMember } = useGlobals();
   const history = useHistory();
@@ -37,7 +35,7 @@ export default function OrdersPage() {
 
   const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
     page: 1,
-    limit: 5,
+    limit: 50,
     orderStatus: OrderStatus.PAUSE,
   });
 
@@ -47,10 +45,6 @@ export default function OrdersPage() {
     order
       .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PAUSE })
       .then((data) => setPausedOrders(data))
-      .catch((err) => console.log(err));
-    order
-      .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.PROCESS })
-      .then((data) => setProcessOrders(data))
       .catch((err) => console.log(err));
 
     order
@@ -80,7 +74,6 @@ export default function OrdersPage() {
                   className={"table_list"}
                 >
                   <Tab label="PAUSED ORDERS" value={"1"} />
-                  <Tab label="PROCESS ORDERS" value={"2"} />
                   <Tab label="FINISHED ORDERS" value={"3"} />
                   <Tab label="RETURNED ORDERS" value={"4"} />
                 </Tabs>
@@ -88,7 +81,6 @@ export default function OrdersPage() {
             </Box>
             <Stack className={"order-main-content"}>
               <PausedOrders setValue={setValue} />
-              <ProcessOrders setValue={setValue} />
               <FinishedOrders setValue={setValue} />
               <CancelledOrders />
             </Stack>
@@ -127,46 +119,48 @@ export default function OrdersPage() {
                 : "Do not exist"}</div>
             </Box>
           </Box>
-          <Box className={"order-info-box"} sx={{ mt: "15px" }}>
-            <input
-              type={"text"}
-              name={"cardNumber"}
-              placeholder={"Card number : **** 4090 2002 7495"}
-              className={"card-input"}
-            />
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-              }}
-            >
+          {value === "1" && (
+            <Box className={"order-info-box"} sx={{ mt: "15px" }}>
               <input
                 type={"text"}
-                name={"cardPeriod"}
-                placeholder={"07 / 24"}
-                className={"card-half-input"}
+                name={"cardNumber"}
+                placeholder={"Card number : **** 4090 2002 7495"}
+                className={"card-input"}
               />
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                }}
+              >
+                <input
+                  type={"text"}
+                  name={"cardPeriod"}
+                  placeholder={"07 / 24"}
+                  className={"card-half-input"}
+                />
+                <input
+                  type={"text"}
+                  name={"cardCVV"}
+                  placeholder={"CVV : 010"}
+                  className={"card-half-input"}
+                />
+              </div>
               <input
                 type={"text"}
-                name={"cardCVV"}
-                placeholder={"CVV : 010"}
-                className={"card-half-input"}
+                name={"cardCreator"}
+                placeholder={"Justin Robertson"}
+                className={"card-input"}
               />
-            </div>
-            <input
-              type={"text"}
-              name={"cardCreator"}
-              placeholder={"Justin Robertson"}
-              className={"card-input"}
-            />
-            <div className={"cards-box"}>
-              <img src={"/icons/western-card.svg"} />
-              <img src={"/icons/master-card.svg"} />
-              <img src={"/icons/paypal-card.svg"} />
-              <img src={"/icons/visa-card.svg"} />
-            </div>
-          </Box>
+              <div className={"cards-box"}>
+                <img src={"/icons/western-card.svg"} />
+                <img src={"/icons/master-card.svg"} />
+                <img src={"/icons/paypal-card.svg"} />
+                <img src={"/icons/visa-card.svg"} />
+              </div>
+            </Box>
+          )}
         </Stack>
       </Container>
     </div>

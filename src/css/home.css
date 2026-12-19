@@ -220,59 +220,99 @@
     }
 }
 
-/* STATISTICS */
-.homepage .static-frame {
-    position: relative;
-    overflow: hidden;
+/* ===================== ACCESSORIES: circular category showcase ===================== */
+.homepage .accessories-frame {
     width: 100%;
-    height: auto;
-    padding: 50px 0;
-    background: linear-gradient(115deg, var(--blue-600) 0%, var(--cyan-500) 100%);
+    padding: 56px 0 64px;
+    background: var(--blue-50);
+    text-align: center;
 }
 
-.homepage .static-frame .info {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+.homepage .accessories-frame .category-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 30px;
 }
 
-.homepage .static-frame .info .info-stack {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.homepage .static-frame .info .static-box {
-    width: 200px;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.homepage .accessories-row {
+    gap: 34px;
     justify-content: center;
 }
 
-.homepage .static-frame .info .static-box .static-num {
-    text-align: center;
-    font-family: "Poppins", sans-serif;
-    font-size: 40px;
-    font-style: normal;
-    font-weight: 800;
-    line-height: 1.2;
-    color: #ffffff;
+.homepage .accessory-bubble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 128px;
+    cursor: pointer;
 }
 
-.homepage .static-frame .info .static-box .static-text {
-    text-align: center;
+.homepage .accessory-bubble .bubble-ring {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(from 0deg, var(--ring-a), var(--ring-b), var(--ring-a));
+    transition: transform .35s cubic-bezier(.34, 1.4, .64, 1);
+}
+
+.homepage .accessory-bubble:hover .bubble-ring {
+    transform: rotate(24deg) scale(1.06);
+}
+
+.homepage .accessory-bubble .bubble-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--paper);
+    background-size: cover;
+    background-position: center;
+    border: 3px solid var(--paper);
+    box-shadow: 0 8px 18px -8px rgba(15, 23, 42, .25);
+}
+
+.homepage .accessory-bubble .bubble-name {
+    margin-top: 14px;
     font-family: "Poppins", sans-serif;
-    font-size: 13.5px;
-    font-style: normal;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, .82);
+    color: var(--ink);
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.homepage .accessory-bubble .bubble-price {
+    font-family: "Poppins", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.homepage .accessory-bubble.theme-blue   { --ring-a: var(--blue-500);   --ring-b: var(--cyan-500); }
+.homepage .accessory-bubble.theme-pink   { --ring-a: var(--pink-500);   --ring-b: var(--orange-500); }
+.homepage .accessory-bubble.theme-mint   { --ring-a: var(--mint-500);   --ring-b: var(--cyan-500); }
+.homepage .accessory-bubble.theme-orange { --ring-a: var(--orange-500); --ring-b: var(--yellow-500); }
+.homepage .accessory-bubble.theme-cyan   { --ring-a: var(--cyan-500);   --ring-b: var(--blue-500); }
+.homepage .accessory-bubble.theme-lilac  { --ring-a: var(--lilac-500);  --ring-b: var(--pink-500); }
+
+@media (max-width: 600px) {
+    .homepage .accessory-bubble {
+        width: 96px;
+    }
+
+    .homepage .accessory-bubble .bubble-ring {
+        width: 84px;
+        height: 84px;
+    }
 }
 
 /* ============= SHARED PRODUCT CARD (80% image / 20% text) ============= */
@@ -472,81 +512,6 @@
     border-radius: 999px;
 }
 
-/* ============= PROMO BANNERS (3 cards) ============= */
-.homepage .promo-grid {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.homepage .promo {
-    flex: 1;
-    min-width: 260px;
-    border-radius: var(--r-lg);
-    padding: 26px;
-    position: relative;
-    overflow: hidden;
-    min-height: 168px;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.homepage .promo .kicker {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: .9;
-}
-
-.homepage .promo h3 {
-    font-size: 18px;
-    color: #fff;
-    margin: 8px 0 0;
-    max-width: 78%;
-    font-family: "Poppins", sans-serif;
-    font-weight: 800;
-}
-
-.homepage .promo .go {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .94);
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.homepage .promo .deco-ic {
-    position: absolute;
-    right: -10px;
-    bottom: -10px;
-    width: 130px;
-    height: 130px;
-    opacity: .18;
-}
-
-.homepage .promo.mint {
-    background: linear-gradient(135deg, #3fe0a8, #0e9e6b);
-}
-
-.homepage .promo.cyan {
-    background: linear-gradient(135deg, #3fdcee, #0fa3bc);
-}
-
-.homepage .promo.pink {
-    background: linear-gradient(135deg, #ff7fb0, #e8447a);
-}
-
 /* ============= INFO STRIP (4 solid-color cards) ============= */
 .homepage .info-grid {
     display: grid;
@@ -701,6 +666,68 @@
     z-index: 1;
 }
 
+/* ============= AUTO-SCROLLING CARD MARQUEE (Men's / Women's Clothing) ============= */
+.homepage .campaign .cards-marquee,
+.homepage .campaign-blue .cards-marquee {
+    width: 100%;
+    margin-top: 30px;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.homepage .cards-marquee:active {
+    cursor: grabbing;
+}
+
+.homepage .marquee-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    will-change: transform;
+}
+
+.homepage .marquee-item {
+    width: 265px;
+    height: auto;
+    flex-shrink: 0;
+    padding: 6px 2px 14px;
+}
+
+.homepage .cards-marquee::before,
+.homepage .cards-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 72px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.homepage .cards-marquee::before {
+    left: 0;
+}
+
+.homepage .cards-marquee::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.homepage .campaign-blue .cards-marquee::before,
+.homepage .campaign-blue .cards-marquee::after {
+    background: linear-gradient(90deg, #eef3ff 0%, rgba(238, 243, 255, 0) 100%);
+}
+
+.homepage .campaign .cards-marquee::before,
+.homepage .campaign .cards-marquee::after {
+    background: linear-gradient(90deg, #ffe9f1 0%, rgba(255, 233, 241, 0) 100%);
+}
+
 .homepage .no-data {
     width: 100%;
     height: 200px;
@@ -728,7 +755,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .homepage .popular-dishes-frame .eyebrow-lbl {
@@ -736,7 +763,7 @@
 }
 
 .homepage .popular-dishes-frame .popular-section .category-title {
-    text-align: left;
+    text-align: center;
     font-family: "Poppins", sans-serif;
     font-size: 28px;
     font-style: normal;
@@ -749,6 +776,7 @@
 .homepage .popular-dishes-frame .popular-section .cards-frame {
     width: 100%;
     margin-top: 32px;
+    justify-content: center;
 }
 
 /** NEW PRODUCTS (Men's Clothing, blue campaign) **/
@@ -801,15 +829,6 @@
     font-size: 10.5px;
     line-height: normal;
     color: #ffffff;
-}
-
-/** PROMO BANNERS **/
-.homepage .ads-restaurant-frame {
-    width: 100%;
-    padding: 70px 0;
-    display: flex;
-    justify-content: center;
-    background: var(--blue-50);
 }
 
 /** ACTIVE USERS (Women's Clothing, pink campaign) **/

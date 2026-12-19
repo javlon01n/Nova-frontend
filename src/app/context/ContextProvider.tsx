@@ -9,7 +9,8 @@ import useLikes from "../hooks/useLikes";
 const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const cookies = new Cookies();
 
-    if (!cookies.get("accessToken")) {
+    // accessToken endi httpOnly (JS o'qiy olmaydi), login holatini "memberAuth" cookie dan bilamiz
+    if (!cookies.get("memberAuth")) {
         localStorage.removeItem("memberData");
     }
 
@@ -22,7 +23,7 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
 
     const basket = useBasket();
-    const likes = useLikes();
+    const likes = useLikes(authMember?._id);
 
     return (
         <GlobalContext.Provider

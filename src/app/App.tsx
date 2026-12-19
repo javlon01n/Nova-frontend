@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Button from "@mui/material/Button";
 // import { RippleBadge } from "./MaterialTheme/styled";
-import { Switch, Link, Route, useLocation } from "react-router-dom";
+import { Switch, Link, Route, useLocation, useHistory } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
@@ -30,14 +30,45 @@ import { useGlobals } from "./hooks/useGlobals";
 
 function App() {
   const location = useLocation();
+  const history = useHistory();
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket()
   const { setAuthMember } = useGlobals();
 
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
 
+  const isAuthPage = location.pathname === "/login" || location.pathname === "/signup";
+
+  const scrollPositionsRef = useRef<Map<string, number>>(new Map());
+  const locationKey = location.key ?? `${location.pathname}${location.search}`;
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname, location.search]);
+    // the browser's own back/forward scroll restoration races our own
+    // scrollTo below and can win, landing on a stale pixel offset instead
+    // of the top of the new page — disable it so ours is the only one.
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  // continuously remember how far the user has scrolled on the page they're
+  // currently on, so a later "Back" can return them to that exact spot
+  useEffect(() => {
+    const onScroll = () => {
+      scrollPositionsRef.current.set(locationKey, window.scrollY);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [locationKey]);
+
+  useEffect(() => {
+    if (history.action === "POP") {
+      // Back/Forward button — return to where the user left off on this page
+      window.scrollTo(0, scrollPositionsRef.current.get(locationKey) ?? 0);
+    } else {
+      // navigating to a new page — always start at the top
+      window.scrollTo(0, 0);
+    }
+  }, [locationKey, history.action]);
 
   /**HANDLERS */
 
@@ -66,7 +97,7 @@ function App() {
 
   return (
     <>
-      {location.pathname === "/" ?
+      {isAuthPage ? null : location.pathname === "/" ?
         <HomeNavbar
           cartItems={cartItems}
           onAdd={onAdd}
@@ -116,7 +147,7 @@ function App() {
           <HomePage onAdd={onAdd} />
         </Route>
       </Switch>
-      <Footer />
+      {isAuthPage ? null : <Footer />}
     </>)
 }
 

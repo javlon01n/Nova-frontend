@@ -18,6 +18,7 @@ import { retrieveProducts } from './selector'
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
+import { getDefaultVariant } from "../../../lib/productVariant";
 import { ProductCollection } from "../../../lib/enums/product.enum";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
@@ -54,13 +55,15 @@ export default function Products(props: ProductsProps) {
     const params = new URLSearchParams(window.location.search);
     const collectionParam = params.get("collection");
     const searchParam = params.get("search") ?? "";
+    const onSaleParam = params.get("onSale") === "true";
     const isValidCollection = Object.values(ProductCollection).includes(collectionParam as ProductCollection);
 
     return {
       page: 1,
       limit: 8,
       order: "createdAt",
-      productCollection: isValidCollection ? (collectionParam as ProductCollection) : (searchParam ? undefined : ProductCollection.MAN),
+      productCollection: onSaleParam ? undefined : isValidCollection ? (collectionParam as ProductCollection) : (searchParam ? undefined : ProductCollection.MAN),
+      onSale: onSaleParam,
       search: searchParam
     };
   })
@@ -94,6 +97,16 @@ export default function Products(props: ProductsProps) {
   const searchCollectionHandler = (collection: ProductCollection) => {
     productSearch.page = 1;
     productSearch.productCollection = collection;
+    productSearch.onSale = false;
+
+    setProductSearch({ ...productSearch })
+  }
+
+
+  const searchSaleHandler = () => {
+    productSearch.page = 1;
+    productSearch.productCollection = undefined;
+    productSearch.onSale = true;
 
     setProductSearch({ ...productSearch })
   }
@@ -202,14 +215,9 @@ export default function Products(props: ProductsProps) {
                 onClick={() => { searchCollectionHandler(ProductCollection.KIDS) }}>
                 Kids
               </Button>
-              <Button className={"cat-chip"} variant={"contained"} color={productSearch.productCollection === ProductCollection.NEW_ARRIVALS ? "primary" : "secondary"}
-                startIcon={<span className={"chip-dot"} style={{ background: productSearch.productCollection === ProductCollection.NEW_ARRIVALS ? "rgba(255,255,255,.6)" : "var(--cyan-600)" }} />}
-                onClick={() => { searchCollectionHandler(ProductCollection.NEW_ARRIVALS) }}>
-                New Arrivals
-              </Button>
-              <Button className={"cat-chip"} variant={"contained"} color={productSearch.productCollection === ProductCollection.SALE ? "primary" : "secondary"}
-                startIcon={<span className={"chip-dot"} style={{ background: productSearch.productCollection === ProductCollection.SALE ? "rgba(255,255,255,.6)" : "var(--orange-500)" }} />}
-                onClick={() => { searchCollectionHandler(ProductCollection.SALE) }}>
+              <Button className={"cat-chip"} variant={"contained"} color={productSearch.onSale ? "primary" : "secondary"}
+                startIcon={<span className={"chip-dot"} style={{ background: productSearch.onSale ? "rgba(255,255,255,.6)" : "var(--orange-500)" }} />}
+                onClick={() => { searchSaleHandler() }}>
                 Sale
               </Button>
               <Button className={"cat-chip"} variant={"contained"} color={"secondary"}
@@ -225,6 +233,8 @@ export default function Products(props: ProductsProps) {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`
+                  const variant = getDefaultVariant(product);
+                  const inStock = !!variant && variant.stock > 0;
                   return (
                     <Stack key={product._id} className={"product-card"} onClick={() => { chooseDishHandler(product._id) }} >
                       <Stack
@@ -234,16 +244,21 @@ export default function Products(props: ProductsProps) {
                         <button className={likedIds.has(product._id) ? "wish-fab on" : "wish-fab"} onClick={(e) => { e.stopPropagation(); toggleLike(product._id); }}>
                           <FavoriteBorderIcon sx={{ fontSize: 16 }} />
                         </button>
-                        <button className={"cart-fab"}
+                        <button className={"cart-fab"} disabled={!inStock}
                           onClick={(e) => {
+                            e.stopPropagation();
+                            if (!variant || !inStock) return;
                             onAdd({
                               _id: product._id,
                               quantity: 1,
                               name: product.productName,
                               price: product.productPrice,
-                              image: product.productImages[0]
+                              image: product.productImages[0],
+                              size: variant.size,
+                              color: variant.color,
+                              colorHex: variant.colorHex,
+                              maxStock: variant.stock,
                             })
-                            e.stopPropagation();
                           }}
                         >
                           <ShoppingBagIcon sx={{ fontSize: 16 }} />
@@ -315,7 +330,7 @@ export default function Products(props: ProductsProps) {
             <Box className={"title"}>Our Store</Box>
             <iframe
               style={{ marginTop: "40px" }}
-              src="https://maps.google.com/maps?q=Songdo+Central+Park,+Incheon,+South+Korea&output=embed"
+              src="https://maps.google.com/maps?q=Costco+Wholesale+Songdo+Branch,+230%EB%B2%88%EA%B8%B8+60+Convensia-daero,+Yeonsu-gu,+Incheon,+South+Korea&output=embed"
               width="1320"
               height="420"
               referrerPolicy="no-referrer-when-downgrade"

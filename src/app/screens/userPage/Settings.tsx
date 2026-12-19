@@ -77,7 +77,7 @@ export function Settings(props: SettingsProps) {
     const file = e.target.files[0];
     console.log("file:", file);
     const fileType = file.type,
-    validateImageTypes = ["image/jpg","image/jpeg","image/png",];
+    validateImageTypes = ["image/jpg","image/jpeg","image/png","image/webp",];
 
     if (!validateImageTypes.includes(fileType)) {
       sweetErrorHandling(Messages.error5).then();
