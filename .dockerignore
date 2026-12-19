@@ -1,0 +1,13 @@
+node_modules
+build
+graphify-out
+.git
+.claude
+.env
+.env.*
+*.md
+.DS_Store
+docker-compose.yml
+Dockerfile
+deploy.sh
+yarn.lock

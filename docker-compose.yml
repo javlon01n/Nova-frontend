@@ -1,0 +1,20 @@
+# NOVA frontend on the VPS.
+# Start / update:  docker compose up -d --build
+# The API address is baked in at build time: put REACT_APP_API_URL in .env next to this file.
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:3010}
+    image: nova-web:latest
+    container_name: nova-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3011:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
